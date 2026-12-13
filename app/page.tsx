@@ -289,9 +289,9 @@ export default function Home() {
                 .
               </h1>
               <p>
-                <strong>Full-stack developer based in Rajasthan.</strong>{" "}I build
-                web apps with Next.js and Node.js, from the first screen to the
-                API behind it.
+                <strong>Full-stack developer based in Rajasthan.</strong> I
+                build web apps with Next.js and Node.js, from the first screen
+                to the API behind it.
               </p>
               <div className="heroActions">
                 <Button asChild>
@@ -306,6 +306,48 @@ export default function Home() {
           </section>
           <section id="work">
             <h2>Independent projects</h2>
+            <article className="maison">
+              <a
+                href="https://maison-ansht23.vercel.app"
+                aria-label="Shop the Maison demo"
+              >
+                <Image
+                  src="/maison.jpg"
+                  width={1360}
+                  height={900}
+                  alt="Maison furniture storefront"
+                />
+              </a>
+              <div>
+                <small>Featured · Full-stack e-commerce</small>
+                <h3>Maison</h3>
+                <p>
+                  Buy a chair in the demo store, then switch to the seller
+                  dashboard to pack the order. Cancel it before shipping and
+                  watch the stock return.
+                </p>
+                <div className="actions">
+                  <a href="https://maison-ansht23.vercel.app">
+                    Store <ArrowUpRight />
+                  </a>
+                  <a href="https://maison-ansht23.vercel.app/admin">
+                    Dashboard <ArrowUpRight />
+                  </a>
+                  <a href="https://github.com/Ansht23/maison">
+                    Source <ArrowUpRight />
+                  </a>
+                </div>
+                <details>
+                  <summary>Behind the build</summary>
+                  <p>
+                    Each visitor gets a private store. The Next.js API checks
+                    prices and offers, then uses Prisma to record the order and
+                    update inventory in one PostgreSQL transaction on Neon.
+                    Payments are simulated.
+                  </p>
+                </details>
+              </div>
+            </article>
             <div className="projects">
               {projects.map((p, i) => (
                 <Project key={p.title} index={i} />

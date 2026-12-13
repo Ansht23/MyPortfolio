@@ -314,7 +314,30 @@ details[open] summary:after {
 details p {
   margin-top: 12px;
 }
+.maison {
+  display: grid;
+  gap: 26px;
+  margin-bottom: 60px;
+  align-items: center;
+}
+.maison img {
+  border-radius: 16px;
+  width: 100%;
+  height: auto;
+}
+.maison h3 {
+  font: 400 54px/1 var(--serif);
+  letter-spacing: -0.05em;
+  margin: 18px 0 10px;
+}
 @media (min-width: 761px) {
+  .maison {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 5%;
+  }
+  .projects .project:first-child > .cover {
+    order: 2;
+  }
   .project:first-child {
     grid-column: 1/-1;
     display: grid;

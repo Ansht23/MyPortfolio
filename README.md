@@ -12,6 +12,7 @@ Use Node.js 24+ and npm. From this directory run `npm ci`, then `npm run dev`. O
 
 Edit the project list, work history, contact information and photo deck in `app/page.tsx`. The portrait is sourced from Ansh’s GitHub profile. The other slides are screenshots of the standalone apps.
 
+- [Maison](https://github.com/Ansht23/maison) connects a furniture storefront and seller dashboard to Neon PostgreSQL. [Try the store](https://maison-ansht23.vercel.app) or [open Studio](https://maison-ansht23.vercel.app/admin).
 - [Pulse](https://github.com/Ansht23/pulse-next) tracks sample sales over a fixed period.
 - [Forma](https://github.com/Ansht23/forma-next) demonstrates a print shop and simulated checkout.
 - [Relay](https://github.com/Ansht23/relay-next) organizes tasks across three stages.
