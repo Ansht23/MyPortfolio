@@ -4,6 +4,7 @@ import {
   Sun,
   Moon,
   ArrowDown,
+  Download,
   ArrowUpRight,
   Mail,
   Copy,
@@ -299,6 +300,14 @@ export default function Home() {
                     View my work <ArrowDown size={18} />
                   </a>
                 </Button>
+                <a
+                  className="resumeDownload"
+                  href="/Ansh_Tiwari_Resume.pdf?v=2026-12-13"
+                  download="Ansh_Tiwari_Resume.pdf"
+                  aria-label="Download Ansh Tiwari’s resume (PDF)"
+                >
+                  <Download size={17} aria-hidden="true" /> Download résumé
+                </a>
                 <Social />
               </div>
             </div>

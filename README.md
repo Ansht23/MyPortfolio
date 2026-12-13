@@ -23,4 +23,6 @@ The embedded versions in `app/demos` use in-memory state and reset on close. The
 
 ## Deployment
 
+The homepage downloads `public/Ansh_Tiwari_Resume.pdf`. Keep the root copy identical for older GitHub links and bump the version in the download URL in `app/page.tsx` when replacing the PDF.
+
 Use this directory as the Next.js project root. No secrets or database required. The email link opens the visitor’s default mail client. The copy button uses the Clipboard API on HTTPS or localhost.

@@ -126,9 +126,25 @@ p {
 }
 .heroActions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   margin-top: 32px;
   gap: 24px;
+}
+.resumeDownload {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 44px;
+}
+@media (max-width: 1010px) {
+  .hero .heroActions .social {
+    width: 100%;
+    border: 0;
+    padding: 6px 0 0;
+  }
 }
 .heroActions .social {
   padding-left: 24px;
@@ -477,9 +493,13 @@ body:has(dialog[open]) {
     gap: 15px;
     padding-left: 16px;
   }
-  .heroActions > a {
+  .heroActions > a:not(.resumeDownload) {
     padding: 0 17px;
     gap: 10px;
+  }
+  .heroActions .resumeDownload {
+    font-size: 13px;
+    gap: 6px;
   }
   .projects,
   .about {
