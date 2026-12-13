@@ -305,7 +305,7 @@ export default function Home() {
             <Stack />
           </section>
           <section id="work">
-            <h2>Independent projects</h2>
+            <h2>Featured projects</h2>
             <article className="maison">
               <a
                 href="https://maison-ansht23.vercel.app"
@@ -348,6 +348,57 @@ export default function Home() {
                 </details>
               </div>
             </article>
+            {[
+              {
+                name: "Flowdesk",
+                label: "Team collaboration",
+                description:
+                  "Plan a website launch with a shared board, calendar and project brief. Invite an editor or a viewer and see how their permissions change what they can do.",
+                detail:
+                  "PostgreSQL locks the workspace while a change is saved. Each task and brief has a revision number, so a stale edit can’t silently overwrite a teammate’s work. Active shared workspaces refresh every six seconds.",
+              },
+              {
+                name: "DevLens",
+                label: "Developer analytics",
+                description:
+                  "Look up a GitHub username, compare two public repositories and export a report. Try the README checklist or explore commit patterns by weekday.",
+                detail:
+                  "The Next.js backend collects public GitHub activity and caches snapshots in Neon. The charts label their sample sizes and the report shows the collection date, even when GitHub is unavailable.",
+              },
+            ].map(({ name, label, description, detail }) => {
+              const slug = name.toLowerCase(),
+                url = "https://" + slug + "-ansht23.vercel.app";
+              return (
+                <article className={"maison " + slug} key={name}>
+                  <a href={url}>
+                    <Image
+                      src={"/" + slug + ".jpg"}
+                      width={1440}
+                      height={970}
+                      alt={name + " application preview"}
+                    />
+                  </a>
+                  <div>
+                    <small>Featured · {label}</small>
+                    <h3>{name}</h3>
+                    <p>{description}</p>
+                    <div className="actions">
+                      <a href={url}>
+                        Live app <ArrowUpRight />
+                      </a>
+                      <a href={git + "/" + slug}>
+                        Source <ArrowUpRight />
+                      </a>
+                    </div>
+                    <details>
+                      <summary>Behind the build</summary>
+                      <p>{detail}</p>
+                    </details>
+                  </div>
+                </article>
+              );
+            })}
+            <h2>Small experiments</h2>
             <div className="projects">
               {projects.map((p, i) => (
                 <Project key={p.title} index={i} />
