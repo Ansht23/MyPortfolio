@@ -1,0 +1,23 @@
+# Ansh Tiwari · Portfolio
+
+[Visit the portfolio](https://anshtiwari.vercel.app) · [GitHub profile](https://github.com/Ansht23)
+
+A Next.js portfolio with TypeScript, Tailwind CSS, Motion, locally bundled fonts and a Radix-based button.
+
+## Run locally
+
+Use Node.js 24+ and npm. From this directory run `npm ci`, then `npm run dev`. Open http://localhost:3000. For a production preview run `npm run build` followed by `npm start`.
+
+## Content and demos
+
+Edit the project list, work history, contact information and photo deck in `app/page.tsx`. The portrait is sourced from Ansh’s GitHub profile. The other slides are screenshots of the standalone apps.
+
+- [Pulse](https://github.com/Ansht23/pulse-next) tracks sample sales over a fixed period.
+- [Forma](https://github.com/Ansht23/forma-next) demonstrates a print shop and simulated checkout.
+- [Relay](https://github.com/Ansht23/relay-next) organizes tasks across three stages.
+
+The embedded versions in `app/demos` use in-memory state and reset on close. The standalone apps validate updates through Node.js and save them in browser storage on Vercel or SQLite in local development. Update embedded components and screenshots manually when changing the standalone apps.
+
+## Deployment
+
+Use this directory as the Next.js project root. No secrets or database required. The email link opens the visitor’s default mail client. The copy button uses the Clipboard API on HTTPS or localhost.
