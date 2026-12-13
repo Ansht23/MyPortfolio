@@ -302,7 +302,7 @@ export default function Home() {
                 </Button>
                 <a
                   className="resumeDownload"
-                  href="/Ansh_Tiwari_Resume.pdf?v=2026-12-13"
+                  href="/Ansh_Tiwari_Resume.pdf?v=d05281e8"
                   download="Ansh_Tiwari_Resume.pdf"
                   aria-label="Download Ansh Tiwari’s resume (PDF)"
                 >
