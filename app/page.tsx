@@ -16,9 +16,93 @@ import {
 import { motion, MotionConfig } from "motion/react";
 import Image from "next/image";
 import { Button } from "./button";
-import Pulse from "./demos/pulse";
-import Relay from "./demos/relay";
-import Forma from "./demos/forma";
+import dynamic from "next/dynamic";
+const loading = () => (
+  <p role="status" className="p-8">
+    Opening demo…
+  </p>
+);
+const Pulse = dynamic(() => import("./demos/pulse"), { loading });
+const Relay = dynamic(() => import("./demos/relay"), { loading });
+const Forma = dynamic(() => import("./demos/forma"), { loading });
+const compareUrl =
+  "https://devlens-ansht23.vercel.app/?repo=vercel%2Fnext.js&view=Compare&vs=react%2Freact";
+const tours = {
+  Maison: [
+    [
+      "Choose a Marais chair and add it to your bag.",
+      "/piece/m1",
+      "Choose chair",
+    ],
+    ["Use MAISON10 at checkout and place a demo order.", "/bag", "Open bag"],
+    [
+      "Pack your order in Studio. Cancel before shipping to see stock return.",
+      "/admin",
+      "Open Studio",
+    ],
+  ],
+  Flowdesk: [
+    ["Move a launch task from Backlog to In progress.", "", "Open board"],
+    [
+      "Open Brief, type a draft and switch to Board. Return to Brief to recover your text.",
+      "",
+      "Try drafts",
+    ],
+    [
+      "Create a viewer invite and open it in a private window to try read-only access.",
+      "",
+      "Try sharing",
+    ],
+  ],
+  DevLens: [
+    [
+      "Compare the stars and forks of Next.js and React.",
+      compareUrl,
+      "Compare repos",
+    ],
+    [
+      "Scroll to Language mix. The bars show each language’s share of its own repository.",
+      compareUrl,
+      "Explore language mix",
+    ],
+    [
+      "Choose Export comparison to save a Markdown table with both snapshot dates.",
+      compareUrl,
+      "Open comparison",
+    ],
+  ],
+};
+function Tour({ name }: { name: keyof typeof tours }) {
+  const [step, advance] = useState(0);
+  const [text, path, action] = tours[name][step];
+  return (
+    <details className="tour">
+      <summary>Try a walkthrough</summary>
+      <div aria-live="polite">
+        <small>STEP {step + 1} / 3</small>
+        <p>{text}</p>
+      </div>
+      <div className="actions">
+        <a
+          href={
+            path.startsWith("https")
+              ? path
+              : "https://" + name.toLowerCase() + "-ansht23.vercel.app" + path
+          }
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {action}
+          <ArrowUpRight />
+        </a>
+        {step > 0 && <button onClick={() => advance(step - 1)}>Back</button>}
+        <button onClick={() => advance((step + 1) % 3)}>
+          {step === 2 ? "Start over" : "Next step →"}
+        </button>
+      </div>
+    </details>
+  );
+}
 const git = "https://github.com/Ansht23",
   email = "anshtiwari231102@gmail.com";
 const profiles = {
@@ -145,9 +229,9 @@ function Clock() {
 }
 const slides = [
   ["ansh.jpg", "Yours truly", "Ansh Tiwari"],
-  ["forma.png", "Print studies", "Forma storefront"],
-  ["pulse.png", "By the numbers", "Pulse dashboard"],
-  ["relay.png", "Release day", "Relay task board"],
+  ["maison.jpg", "Maison", "Maison storefront"],
+  ["flowdesk.jpg", "Flowdesk", "Flowdesk board"],
+  ["devlens.jpg", "DevLens", "DevLens analytics"],
 ];
 function Stack() {
   const [index, flip] = useState(0);
@@ -155,7 +239,13 @@ function Stack() {
     <button
       className="stack"
       onClick={() => flip((index + 1) % slides.length)}
-      aria-label={"Next photo. Showing " + slides[index][2]}
+      aria-label={
+        "Flip through. " +
+        slides[index][1] +
+        " 0" +
+        (index + 1) +
+        " / 04. Next photo"
+      }
     >
       <svg className="rays" viewBox="0 0 50 45">
         <path d="M5 22L10 3M16 29Q20 20 34 11M24 39L46 37" />
@@ -176,6 +266,7 @@ function Stack() {
             style={{ zIndex: 5 - n }}
           >
             <Image
+              sizes="(max-width:760px) 52vw, (max-width:1300px) 22vw, 290px"
               width={460}
               height={460}
               src={"/" + src}
@@ -211,9 +302,10 @@ function Project({ index }: { index: number }) {
       <button
         className={"cover c" + index}
         onClick={show}
-        aria-label={"Try " + title}
+        aria-label={"Try demo · " + title}
       >
         <Image
+          sizes="(max-width:760px) 80vw, (max-width:1200px) 40vw, 510px"
           width={860}
           height={560}
           src={"/" + title.toLowerCase() + ".png"}
@@ -266,7 +358,7 @@ export default function Home() {
     <MotionConfig reducedMotion="user">
       <div className="shell" id="top">
         <nav className="flex items-center">
-          <a className="logo" href="#top" aria-label="Ansh Tiwari">
+          <a className="logo" href="#top" aria-label="at. Ansh Tiwari">
             at.
           </a>
           <a href="#work">Work</a>
@@ -304,7 +396,7 @@ export default function Home() {
                   className="resumeDownload"
                   href="/Ansh_Tiwari_Resume.pdf?v=d05281e8"
                   download="Ansh_Tiwari_Resume.pdf"
-                  aria-label="Download Ansh Tiwari’s resume (PDF)"
+                  aria-label="Download résumé (PDF) · Ansh Tiwari"
                 >
                   <Download size={17} aria-hidden="true" /> Download résumé
                 </a>
@@ -322,6 +414,7 @@ export default function Home() {
               >
                 <Image
                   src="/maison.jpg"
+                  sizes="(max-width:760px) 89vw, (max-width:1280px) 46vw, 582px"
                   width={1360}
                   height={900}
                   alt="Maison furniture storefront"
@@ -335,6 +428,10 @@ export default function Home() {
                   dashboard to pack the order. Cancel it before shipping and
                   watch the stock return.
                 </p>
+                <p className="proof">
+                  One PostgreSQL transaction records the order and updates
+                  stock.
+                </p>
                 <div className="actions">
                   <a href="https://maison-ansht23.vercel.app">
                     Store <ArrowUpRight />
@@ -346,6 +443,7 @@ export default function Home() {
                     Source <ArrowUpRight />
                   </a>
                 </div>
+                <Tour name="Maison" />
                 <details>
                   <summary>Behind the build</summary>
                   <p>
@@ -382,6 +480,7 @@ export default function Home() {
                   <a href={url}>
                     <Image
                       src={"/" + slug + ".jpg"}
+                      sizes="(max-width:760px) 89vw, (max-width:1280px) 46vw, 582px"
                       width={1440}
                       height={970}
                       alt={name + " application preview"}
@@ -391,7 +490,17 @@ export default function Home() {
                     <small>Featured · {label}</small>
                     <h3>{name}</h3>
                     <p>{description}</p>
+                    <p className="proof">
+                      {slug === "devlens"
+                        ? "Cached snapshots keep reports available during GitHub rate limits."
+                        : "Revision checks protect teammates’ saved edits from stale updates."}
+                    </p>
                     <div className="actions">
+                      {slug === "devlens" && (
+                        <a href={compareUrl}>
+                          Compare repos <ArrowUpRight />
+                        </a>
+                      )}
                       <a href={url}>
                         Live app <ArrowUpRight />
                       </a>
@@ -399,6 +508,7 @@ export default function Home() {
                         Source <ArrowUpRight />
                       </a>
                     </div>
+                    <Tour name={slug === "devlens" ? "DevLens" : "Flowdesk"} />
                     <details>
                       <summary>Behind the build</summary>
                       <p>{detail}</p>
