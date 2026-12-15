@@ -197,7 +197,10 @@ function Social() {
         href="https://www.linkedin.com/in/ansh-tiwari23/"
         className="linked"
       >
-        in
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <circle cx="4.4" cy="4.5" r="2.3" />
+          <path d="M2.4 8h4v13.5h-4zM9.2 8h3.9v1.85c.85-1.45 2.27-2.22 4.18-2.22 3.6 0 4.92 2.32 4.92 6.03v7.84h-4.12v-7.47c0-1.97-.6-3.04-2.22-3.04-1.87 0-2.55 1.27-2.55 3.31v7.2H9.2z" />
+        </svg>
       </a>
       <a aria-label="Email Ansh" href={"mailto:" + email}>
         <Mail />
@@ -239,13 +242,7 @@ function Stack() {
     <button
       className="stack"
       onClick={() => flip((index + 1) % slides.length)}
-      aria-label={
-        "Flip through. " +
-        slides[index][1] +
-        " 0" +
-        (index + 1) +
-        " / 04. Next photo"
-      }
+      title="Flip through the project photos"
     >
       <svg className="rays" viewBox="0 0 50 45">
         <path d="M5 22L10 3M16 29Q20 20 34 11M24 39L46 37" />
@@ -255,6 +252,7 @@ function Stack() {
         return (
           <motion.span
             className="paper"
+            aria-hidden={i !== index}
             key={src}
             animate={{
               rotate: [4, -10, 13, -4][n],
@@ -274,6 +272,9 @@ function Stack() {
               priority={i === 0}
             />
             <span>
+              {i === index && (
+                <span className="sr-only">Next photo. Showing </span>
+              )}
               {title}
               <small>0{i + 1} / 04</small>
             </span>
