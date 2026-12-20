@@ -30,7 +30,8 @@ assert.ok(canonical?.startsWith("https://") && !canonical.includes("localhost"),
 assert.equal(meta("og:url"), canonical, "Canonical and social URL differ");
 assert.ok(meta("og:image")?.startsWith("https://"), "Missing absolute social image");
 assert.equal(meta("twitter:card"), "summary_large_image");
-assert.ok(meta("robots")?.includes("index"), "Missing explicit indexing policy");
+const expectedRobots = process.env.SITE_INDEXABLE === "true" && process.env.VERCEL_ENV !== "preview" ? "index, follow" : "noindex, follow";
+assert.equal(meta("robots"), expectedRobots, "Generated indexing policy does not match the release environment");
 assert.equal([...html.matchAll(/<h1\b/g)].length, 1, "Expected one clear page heading");
 assert.match(html, /<html[^>]+lang="en"/);
 const raw = html.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)?.[1];

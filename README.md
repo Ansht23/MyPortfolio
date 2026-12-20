@@ -24,6 +24,6 @@ Open http://localhost:3005. Run `npm run check` for the production build, SEO ga
 Repository: [Ansht23/MyPortfolio](https://github.com/Ansht23/MyPortfolio).
 Production: [anshtiwari.vercel.app](https://anshtiwari.vercel.app).
 
-The existing Vercel project is `ansh-portfolio`, with `main` as its production branch. `vercel.json` enables production indexing and sets the canonical origin. Preview deployments remain noindex. GitHub Actions checks production and preview configurations.
+The existing Vercel project is `ansh-portfolio`, with `main` as its production branch. Production environment variables in Vercel set `SITE_INDEXABLE=true` and `NEXT_PUBLIC_SITE_URL=https://anshtiwari.vercel.app` at build time. Preview deployments remain noindex. GitHub Actions checks production and preview configurations.
 
 Environment files, Vercel credentials, build output and dependencies are excluded from Git.
