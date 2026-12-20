@@ -1,0 +1,25 @@
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+
+const html = readFileSync(".next/server/app/index.html", "utf8");
+const tags = [...html.matchAll(/<(?:meta|link)\b[^>]*>/g)].map(m => m[0]);
+const attr = (tag, key) => tag.match(new RegExp(`\\b${key}="([^"]*)"`))?.[1];
+const meta = name => attr(tags.find(t => attr(t, "name") === name || attr(t, "property") === name) || "", "content");
+const canonical = attr(tags.find(t => attr(t, "rel") === "canonical") || "", "href");
+assert.match(html.match(/<title>(.*?)<\/title>/)?.[1] || "", /Ansh Tiwari.*Full-stack Developer/);
+assert.ok(meta("description")?.includes("PostgreSQL"), "Missing meaningful description");
+assert.ok(canonical?.startsWith("https://") && !canonical.includes("localhost"), "Invalid canonical");
+assert.equal(meta("og:url"), canonical, "Canonical and social URL differ");
+assert.ok(meta("og:image")?.startsWith("https://"), "Missing absolute social image");
+assert.equal(meta("twitter:card"), "summary_large_image");
+assert.ok(meta("robots")?.includes("index"), "Missing explicit indexing policy");
+assert.equal([...html.matchAll(/<h1\b/g)].length, 1, "Expected one clear page heading");
+assert.match(html, /<html[^>]+lang="en"/);
+const raw = html.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)?.[1];
+assert.ok(raw, "Missing server-rendered structured data");
+const profile = JSON.parse(raw);
+assert.equal(profile["@type"], "ProfilePage");
+assert.equal(profile.mainEntity.name, "Ansh Tiwari");
+assert.equal(new URL(profile.url).href, new URL(canonical).href);
+for (const name of ["Maison", "Flowdesk", "DevLens"]) assert.ok(html.includes(name), `Missing server-rendered project: ${name}`);
+console.log("SEO build gate passed: metadata, canonical, social card, indexing policy, heading, structured data and rendered project content.");

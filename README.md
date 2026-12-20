@@ -1,28 +1,29 @@
-# Ansh Tiwari · Portfolio
+# Ansh Tiwari — Portfolio
 
-[Visit the portfolio](https://anshtiwari.vercel.app) · [GitHub profile](https://github.com/Ansht23)
+Personal portfolio built with Next.js, React and TypeScript. The dark-only interface opens with a moonlit bat signal turning around its vertical axis. Click or press Enter to reveal the portfolio; refreshing replays the intro. Reduced-motion preferences are respected.
 
-A Next.js portfolio with TypeScript, Tailwind CSS, Motion, locally bundled fonts and a Radix-based button.
+## Development
 
-## Run locally
+```sh
+npm ci
+npm run dev
+```
 
-Use Node.js 24+ and npm. From this directory run `npm ci`, then `npm run dev`. Open http://localhost:3000. For a production preview run `npm run build` followed by `npm start`.
+Open http://localhost:3005. Run `npm run check` for the production build, SEO gate, TypeScript and browser/accessibility checks. Browser tests require Google Chrome (`npx playwright install chrome`).
 
-## Content and demos
+## Content and design
 
-Edit the project list, work history, contact information and photo deck in `app/page.tsx`. The portrait is sourced from Ansh’s GitHub profile. The other slides are screenshots of the standalone apps.
-
-- [Maison](https://github.com/Ansht23/maison) connects a furniture storefront and seller dashboard to Neon PostgreSQL. [Try the store](https://maison-ansht23.vercel.app) or [open Studio](https://maison-ansht23.vercel.app/admin).
-- [Flowdesk](https://github.com/Ansht23/flowdesk) manages collaborative tasks, briefs and calendars with workspace permissions.
-- [DevLens](https://github.com/Ansht23/devlens) explores public GitHub activity and exports repository reports.
-- [Pulse](https://github.com/Ansht23/pulse-next) tracks sample sales over a fixed period.
-- [Forma](https://github.com/Ansht23/forma-next) demonstrates a print shop and simulated checkout.
-- [Relay](https://github.com/Ansht23/relay-next) organizes tasks across three stages.
-
-The embedded versions in `app/demos` use in-memory state and reset on close. The standalone apps validate updates through Node.js and save them in browser storage on Vercel or SQLite in local development. Update embedded components and screenshots manually when changing the standalone apps.
+- Responsive project, experience, skills and contact sections.
+- Custom bat cursor, directional button fills and alternating grid backgrounds.
+- Portrait placeholder and project screenshot cards.
+- Public Resume download, server-rendered project content and structured metadata.
+- Coded with Codex. Idea and design inspiration: [Aahil Khan](https://www.aahil-khan.xyz/).
 
 ## Deployment
 
-The homepage downloads `public/Ansh_Tiwari_Resume.pdf`. Keep the root copy identical for older GitHub links and bump the version in the download URL in `app/page.tsx` when replacing the PDF.
+Repository: [Ansht23/MyPortfolio](https://github.com/Ansht23/MyPortfolio).
+Production: [anshtiwari.vercel.app](https://anshtiwari.vercel.app).
 
-Use this directory as the Next.js project root. No secrets or database required. The email link opens the visitor’s default mail client. The copy button uses the Clipboard API on HTTPS or localhost.
+The existing Vercel project is `ansh-portfolio`, with `main` as its production branch. `vercel.json` enables production indexing and sets the canonical origin. Preview deployments remain noindex. GitHub Actions checks production and preview configurations.
+
+Environment files, Vercel credentials, build output and dependencies are excluded from Git.

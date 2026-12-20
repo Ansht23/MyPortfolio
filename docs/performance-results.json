@@ -1,0 +1,35 @@
+{
+  "environment": "Local production server, installed Chrome, no CPU/network throttling; warm browser cache on later viewports. Not Lighthouse or field metrics.",
+  "runs": [
+    {
+      "viewport": 1440,
+      "lcp": 232,
+      "cls": 0.00012239160608362268,
+      "resources": 345474,
+      "domContentLoaded": 30.100000000093132
+    },
+    {
+      "viewport": 1024,
+      "lcp": 68,
+      "cls": 0.00003076314926147461,
+      "resources": 519,
+      "domContentLoaded": 16.800000000046566
+    },
+    {
+      "viewport": 768,
+      "lcp": 420,
+      "cls": 0.09244449023437501,
+      "resources": 519,
+      "domContentLoaded": 17.5999999998603
+    },
+    {
+      "viewport": 390,
+      "lcp": 1184,
+      "cls": 0,
+      "resources": 519,
+      "domContentLoaded": 13
+    }
+  ],
+  "errors": [],
+  "networkErrors": []
+}

@@ -1,0 +1,126 @@
+/* Signal identity: charcoal, graphite and gold. */
+.homepage {
+  --hp-paper: #0d1116;
+  --hp-white: #181f26;
+  --hp-gray: #131920;
+  --hp-work: #10161d;
+  --hp-ink: #e3e7e9;
+  --hp-muted: #adb7c0;
+  --hp-accent: #c6b58a;
+  --hp-yellow: #c6b58a;
+  --hp-grid: #c6b58a0c;
+  --hp-line: #c6b58a26;
+  --hp-hover: #a6c9df;
+  --hp-hover-ink: #091118;
+  font-family: 'Manrope Variable', sans-serif;
+  color-scheme: dark;
+}
+.homepage.hp-dark {
+  --hp-paper: #0d1116;
+  --hp-white: #181f26;
+  --hp-gray: #131920;
+  --hp-work: #10161d;
+  --hp-ink: #e3e7e9;
+  --hp-muted: #adb7c0;
+  --hp-accent: #c6b58a;
+  --hp-grid: #c6b58a0c;
+  --hp-line: #c6b58a26;
+  --hp-hover: #a6c9df;
+  --hp-hover-ink: #091118;
+  color-scheme: dark;
+}
+.homepage h1, .homepage h2, .homepage h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: -.01em; }
+.hp-hero h1 { font-size: clamp(96px, 12vw, 160px); font-weight: 700; line-height: .95; margin-left: 0; }
+.homepage h2 { font-size: 48px; }
+.hp-contact h2 { font-size: clamp(64px, 9vw, 110px); }
+.hp-headline { font-family: 'Manrope Variable', sans-serif; font-weight: 450; letter-spacing: -1.5px; }
+.hp-eyebrow, .hp-project-index, .hp-skill-row h3, .hp-scroll { font-family: 'JetBrains Mono Variable', monospace; font-weight: 450; }
+.homepage :focus-visible { outline-color: var(--hp-accent); }
+.hp-section { background-image: none; border-bottom: 1px solid var(--hp-line); }
+.hp-about, .hp-rest { background-color: var(--hp-paper); }
+.hp-toolbox, .hp-contact { background-color: var(--hp-gray); }
+/* Alternate portfolio sections: Hero, Skills, Work and Contact use grids. */
+.hp-work {
+  background-color: var(--hp-work);
+  background-image: linear-gradient(var(--hp-grid) 1px, transparent 1px), linear-gradient(90deg, var(--hp-grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.hp-hero { border-bottom: 1px solid var(--hp-line); }
+.hp-hero h1 span:last-child { color: var(--hp-accent); }
+.hp-header { border-bottom-color: var(--hp-line); }
+.hp-logo { border: 1px solid var(--hp-line); border-radius: 12px 2px 12px 2px; background: var(--hp-yellow); color: #17181a; box-shadow: 3px 3px 0 var(--hp-line); }
+.hp-logo svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: square; stroke-linejoin: bevel; }
+.hp-pill { border-color: var(--hp-line); box-shadow: 3px 3px 0 var(--hp-line); background: var(--hp-white); }
+.hp-pill:hover { box-shadow: 5px 5px 0 var(--hp-line); }
+.hp-main-cta { background: var(--hp-yellow); color: #17181a; }
+.hp-main-cta > span { background: #17181a; color: #c6b58a; }
+.hp-text-link { text-decoration-color: var(--hp-accent); text-decoration-thickness: 2px; }
+.hp-theme { border-color: var(--hp-line); }
+.hp-chip { background: var(--hp-white); border-color: var(--hp-line); padding: 9px 13px; gap: 10px; border-radius: 6px; }
+.hp-brand-icon { width: 23px; height: 23px; fill: var(--hp-accent); flex-shrink: 0; }
+.hp-practice-mark { color: var(--hp-accent); font-size: 20px; }
+.hp-job, .hp-rest-grid > article, .hp-github-card, .hp-project-image { border: 1px solid var(--hp-line); box-shadow: 5px 6px 0 #00000012; }
+.hp-job li::marker, .hp-job a { color: var(--hp-accent); }
+.hp-experience .is-active i { background: var(--hp-accent); border-color: var(--hp-accent); }
+.hp-experience aside nav a.is-active { background: color-mix(in srgb, var(--hp-accent) 9%, transparent); }
+.hp-project-image > span { background: var(--hp-yellow); color: #17181a; border: 1px solid #17181a; }
+.hp-tags > span { background: var(--hp-white); border-color: var(--hp-line); }
+.hp-email-row > a { border-bottom-color: var(--hp-accent); }
+.hp-toolbox, .hp-contact {
+  background-image: linear-gradient(var(--hp-grid) 1px, transparent 1px), linear-gradient(90deg, var(--hp-grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.hp-footer { background: var(--hp-paper); border-top: 1px solid var(--hp-line); }
+.hp-footer p { font-size: 12px; line-height: 1.8; }
+.hp-footer .hp-footer-build { margin-top: 0; color: var(--hp-ink); font-size: 13px; }
+.hp-footer-build span { margin-inline: 5px; color: var(--hp-accent); }
+/* Moving hero grid fades out through the existing depth-layer mask. */
+.hp-depth-beam {
+  background-image: linear-gradient(var(--hp-grid) 1px, transparent 1px), linear-gradient(90deg, var(--hp-grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.hp-depth-glow { background: radial-gradient(ellipse at 78% 8%, color-mix(in srgb, var(--hp-accent) 12%, transparent), transparent 60%); }
+.hp-pointer-light { background: radial-gradient(circle 300px at var(--light-x, 50%) var(--light-y, 40%), color-mix(in srgb, var(--hp-accent) 13%, transparent), transparent 76%); }
+.hp-photo-paper { border-color: var(--hp-line); box-shadow: 4px 6px 0 #00000033; }
+.hp-photo-placeholder { background-image: none; }
+.hp-photo-controls button { border-color: var(--hp-line); color: var(--hp-accent); }
+.hp-photo-caption { font-family: 'Manrope Variable', sans-serif; font-weight: 600; }
+.hp-cursor { width: 0; height: 0; transform: none !important; mix-blend-mode: screen; }
+.hp-cursor-bat { width: 46px; height: 26px; position: absolute; left: -23px; top: -13px; overflow: hidden; filter: brightness(1.8); transition: transform .2s, filter .2s; }
+.hp-cursor[data-hover=true] .hp-cursor-bat { transform: scale(1.18); filter: brightness(1.6) sepia(1) saturate(3) hue-rotate(150deg); }
+/* Directional fills keep the interaction consistent across action controls. */
+.homepage :is(.hp-pill,.hp-burger,.hp-intro-skip,.hp-photo-controls button,.hp-email-row button) { position: relative; isolation: isolate; overflow: hidden; }
+.homepage :is(.hp-pill,.hp-burger,.hp-intro-skip,.hp-photo-controls button,.hp-email-row button)::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--hp-hover); transform: scaleX(0); transform-origin: left; transition: transform .32s cubic-bezier(.2,.7,.3,1);
+}
+.homepage :is(.hp-pill,.hp-burger,.hp-intro-skip,.hp-photo-controls button,.hp-email-row button):is(:hover,:focus-visible)::before { transform: scaleX(1); }
+.homepage :is(.hp-pill,.hp-burger,.hp-intro-skip,.hp-photo-controls button,.hp-email-row button):is(:hover,:focus-visible) { color: var(--hp-hover-ink); }
+.hp-pill svg,.hp-text-link svg { flex-shrink: 0; transition: transform .25s; }
+.hp-pill:hover svg,.hp-text-link:hover svg { transform: translateX(3px); }
+.hp-resume > span,.hp-back-top { display: inline-flex; align-items: center; gap: 6px; }
+.hp-job li,.hp-work details li { list-style: none; position: relative; padding-left: 1.3em; }
+.hp-job li::before,.hp-work details li::before { content: ''; position: absolute; left: .1em; top: .65em; width: 5px; height: 5px; border-top: 1.5px solid var(--hp-accent); border-right: 1.5px solid var(--hp-accent); transform: rotate(45deg); }
+.homepage :is(a, button, summary):hover { color: var(--hp-hover); }
+.homepage :is(.hp-pill, .hp-theme, .hp-burger):hover,
+.hp-photo-controls button:hover { color: var(--hp-hover-ink); border-color: var(--hp-hover); }
+.hp-text-link:hover, .hp-email-row > a:hover { text-decoration-color: var(--hp-hover); border-bottom-color: var(--hp-hover); }
+.hp-project-image:hover { border-color: var(--hp-hover); }
+.hp-project-image:hover > span { background: var(--hp-hover); color: var(--hp-hover-ink); }
+.homepage .hp-entry-enter:hover { color: #a6c9df; }
+@media (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.custom-pointer-on .homepage, html.custom-pointer-on .homepage * { cursor: none !important; }
+}
+@media (max-width: 700px) {
+  .hp-hero h1 { font-size: clamp(68px, 24vw, 140px); letter-spacing: -.01em; }
+  .homepage h2 { font-size: 40px; }
+  .hp-contact h2 { font-size: clamp(52px, 15vw, 80px); }
+  .hp-work { background-size: 40px 40px; }
+  .hp-toolbox, .hp-contact { background-size: 40px 40px; }
+  .hp-depth-beam { background-size: 40px 40px; }
+  .hp-headline { letter-spacing: -.8px; }
+  .hp-chip { padding: 7px 10px; }
+  .hp-brand-icon { width: 20px; height: 20px; }
+}
+
+.hp-cursor-bat { filter: brightness(1.6) drop-shadow(0 0 3px #c9dcf0aa); }
+.hp-cursor[data-hover=true] .hp-cursor-bat { filter: brightness(1.8) drop-shadow(0 0 5px #a6c9df); }

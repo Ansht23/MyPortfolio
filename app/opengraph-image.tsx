@@ -1,0 +1,5 @@
+import { ImageResponse } from 'next/og';
+export const alt='Ansh Tiwari — Full-stack developer. Thoughtful interfaces, reliable systems.';
+export const size={width:1200,height:630};
+export const contentType='image/png';
+export default function OpenGraphImage(){return new ImageResponse(<div style={{width:'100%',height:'100%',display:'flex',background:'#0d1116',padding:65,color:'#e3e7e9'}}><div style={{display:'flex',flexDirection:'column',border:'3px solid #c6b58a',borderRadius:18,width:'100%',background:'#181f26',boxShadow:'10px 10px 0 #c6b58a'}}><div style={{display:'flex',background:'#c6b58a',color:'#17181a',padding:'20px 32px',borderBottom:'3px solid #c6b58a',fontSize:24,borderRadius:'14px 14px 0 0'}}>Full-stack developer</div><div style={{display:'flex',flexDirection:'column',padding:40}}><div style={{fontSize:80,letterSpacing:-4}}>Ansh Tiwari.</div><div style={{fontSize:32,marginTop:14}}>Full-stack developer & a curious human.</div><div style={{fontSize:23,marginTop:35,color:'#adb7c0'}}>Thoughtful interfaces. Reliable systems.</div></div></div></div>,size)}
