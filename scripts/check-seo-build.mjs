@@ -1,7 +1,25 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import assert from "node:assert/strict";
 
-const html = readFileSync(".next/server/app/index.html", "utf8");
+// Adapters may relocate HTML into immutable assets or deployment output.
+// Inspect the generated homepage itself; never skip validation on Vercel.
+const preferred = [".next/server/app/index.html", ".vercel/output/static/index.html"];
+function htmlFiles(directory) {
+  if (!existsSync(directory)) return [];
+  return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+    if (entry.isSymbolicLink() || ["cache", "node_modules"].includes(entry.name)) return [];
+    const path = join(directory, entry.name);
+    return entry.isDirectory() ? htmlFiles(path) : entry.isFile() && entry.name.endsWith(".html") ? [path] : [];
+  });
+}
+const standard = preferred.find(existsSync);
+const candidates = standard ? [standard] : [...new Set([...htmlFiles(".next"), ...htmlFiles(".vercel/output")])];
+const homepages = candidates.map(path => ({ path, html: readFileSync(path, "utf8") }))
+  .filter(page => page.html.includes('"@type":"ProfilePage"') && page.html.includes("Ansh Tiwari"));
+assert.ok(homepages.length > 0, `Generated portfolio HTML was not found (${candidates.length} HTML files inspected).`);
+const html = homepages[0].html;
+console.log(`SEO artifact: ${homepages[0].path}`);
 const tags = [...html.matchAll(/<(?:meta|link)\b[^>]*>/g)].map(m => m[0]);
 const attr = (tag, key) => tag.match(new RegExp(`\\b${key}="([^"]*)"`))?.[1];
 const meta = name => attr(tags.find(t => attr(t, "name") === name || attr(t, "property") === name) || "", "content");
